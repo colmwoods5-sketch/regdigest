@@ -1,0 +1,19 @@
+# Who gets a digest. Each subscriber gets their own version.
+# cn_codes: the customs (CN/HS) codes of the products they import, make or sell.
+#   Items about their commodities, or that mention their codes, are kept,
+#   along with everything that applies to all commodities.
+#   Leave cn_codes out to receive everything.
+# email: optional; only used if SMTP_* environment variables are set.
+
+subscribers:
+  - name: All items
+    slug: all
+
+  - name: Furniture & bedding importer (example)
+    slug: furniture-bedding
+    cn_codes: ["9403 50", "9401", "4008"]
+    # email: you@example.com
+
+  - name: Coffee & cocoa (example)
+    slug: coffee-cocoa
+    cn_codes: ["0901", "1806"]

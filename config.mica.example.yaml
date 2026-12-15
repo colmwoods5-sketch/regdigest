@@ -1,0 +1,33 @@
+# Example second niche: MiCA / crypto-asset firms in Ireland.
+# Run with:  python -m regdigest run --config config.mica.example.yaml --subscribers none
+# (Uses its own state and output folders so it never mixes with the EUDR digest.)
+
+digest:
+  title: "Irish MiCA Digest"
+  weekday: monday
+  first_run_lookback_days: 45
+  output_dir: output-mica
+  state_file: state/state-mica.json
+
+profile:
+  name: mica
+  topic: "the EU Markets in Crypto-Assets Regulation (MiCA, Regulation (EU) 2023/1114)"
+  keywords: ["2023/1114", "crypto-asset", "MiCA", "MiCAR", "stablecoin", "e-money token"]
+  key_dates: []
+
+summariser:
+  enabled: auto
+  model: claude-haiku-5-5
+  max_items: 40
+
+sources:
+  - {key: eurlex_oj_l, type: eurlex_rss, name: "EUR-Lex: Official Journal L series", group: eu_law,
+     url: "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222"}
+  - {key: eurlex_oj_c, type: eurlex_rss, name: "EUR-Lex: Official Journal C series", group: eu_guidance,
+     url: "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=221"}
+  - {key: cbi_mica, type: page_watch, name: "Central Bank MiCAR communications", group: ie_authorities,
+     url: "https://www.centralbank.ie/regulation/markets-in-crypto-assets-regulation/communications-publications"}
+  - {key: oireachtas_bills, type: oireachtas, name: "Oireachtas Bills", group: ie_legislation,
+     status_url: "https://www.oireachtas.ie/en/bills/"}
+  - {key: eisb_si, type: eisb, name: "Irish Statute Book (statutory instruments)", group: ie_legislation,
+     status_url: "https://www.irishstatutebook.ie/"}

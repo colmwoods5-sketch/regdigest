@@ -1,0 +1,50 @@
+name: EUDR digest
+
+on:
+  schedule:
+    - cron: "23 6 * * *"     # every day 06:23 UTC: collect; sends the digest on the configured weekday
+  workflow_dispatch:
+    inputs:
+      force_digest:
+        description: "Send the digest now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write            # to commit state/ and output/ back to the repo
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Collect and (if due) build the digest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: |
+          python -m regdigest run ${{ inputs.force_digest && '--force-digest' || '' }}
+
+      - name: Save state and digests
+        run: |
+          git config user.name "regdigest-bot"
+          git config user.email "regdigest-bot@users.noreply.github.com"
+          for d in state output; do [ -d "$d" ] && git add "$d"; done
+          git diff --cached --quiet || git commit -m "digest run $(date -u +%F)"
+          git push

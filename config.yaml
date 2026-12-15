@@ -1,0 +1,104 @@
+# Irish EUDR & supply-chain digest: configuration
+# ------------------------------------------------
+# To track a different niche, copy this file (see config.mica.example.yaml)
+# and run:  python -m regdigest run --config config-mica.yaml
+
+digest:
+  title: "Irish EUDR Digest"
+  weekday: monday            # day `run` sends the digest (or "daily")
+  first_run_lookback_days: 45  # on the very first run, include items from this far back
+  output_dir: output
+  state_file: state/state.json
+
+profile:
+  name: eudr
+  topic: "the EU Deforestation Regulation (EUDR, Regulation (EU) 2023/1115)"
+  # An item from a filtered source is kept if it contains any of these.
+  # Plain words match on word boundaries; anything else is a substring match.
+  keywords:
+    - "2023/1115"
+    - "deforestation"
+    - "EUDR"
+    - "forest degradation"
+    - "due diligence statement"
+    - "995/2010"           # EU Timber Regulation, replaced by the EUDR
+  exclude: []
+  key_dates:
+    - date: 2026-12-30
+      label: "EUDR applies to large and medium operators and traders, and to micro and small operators in the timber sector"
+    - date: 2027-06-30
+      label: "EUDR applies to other micro and small operators"
+
+summariser:
+  enabled: auto              # auto = use Claude if ANTHROPIC_API_KEY is set; false = never
+  model: claude-haiku-5-5
+  max_items: 40              # cap on AI summaries per run (cost control)
+
+sources:
+  # ---------- EU ----------
+  - key: eurlex_oj_l
+    type: eurlex_rss
+    name: "EUR-Lex: Official Journal L series"
+    group: eu_law
+    url: "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222"
+
+  - key: eurlex_oj_c
+    type: eurlex_rss
+    name: "EUR-Lex: Official Journal C series"
+    group: eu_guidance
+    url: "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=221"
+
+  - key: eurlex_proposals
+    type: eurlex_rss
+    name: "EUR-Lex: Commission proposals"
+    group: eu_law
+    url: "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161"
+
+  - key: commission_eudr_implementation
+    type: page_watch
+    name: "Commission EUDR implementation guidance"
+    group: eu_guidance
+    url: "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
+
+  - key: commission_eudr_topic
+    type: page_watch
+    name: "Commission EUDR topic page"
+    group: eu_guidance
+    url: "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
+
+  # ---------- Ireland ----------
+  - key: oireachtas_bills
+    type: oireachtas
+    name: "Oireachtas Bills"
+    group: ie_legislation
+    status_url: "https://www.oireachtas.ie/en/bills/"
+    expect:
+      - "Deforestation"      # the Deforestation and Forest Degradation Bill (General Scheme published Aug 2026)
+
+  - key: eisb_si
+    type: eisb
+    name: "Irish Statute Book (statutory instruments)"
+    group: ie_legislation
+    status_url: "https://www.irishstatutebook.ie/"
+
+  - key: revenue_ecustoms
+    type: revenue_ecustoms
+    name: "Revenue eCustoms notifications"
+    group: ie_authorities
+    url: "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/index.aspx"
+
+  - key: dafm_eudr
+    type: page_watch
+    name: "DAFM EU Deforestation Regulation page"
+    group: ie_authorities
+    url: "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/publications/eu-deforestation-regulation/"
+
+  # ---------- Northern Ireland / UK ----------
+  - key: govuk_ni
+    type: govuk
+    name: "GOV.UK EUDR guidance (NI)"
+    group: ni_uk
+    status_url: "https://www.gov.uk/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland"
+    paths:
+      - /guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland
+      - /government/publications/the-uks-approach-to-deforestation-regulations

@@ -2,129 +2,81 @@
  "health": {
   "commission_eudr_implementation": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "Commission EUDR implementation guidance",
    "notes": [],
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
   },
   "commission_eudr_topic": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "Commission EUDR topic page",
    "notes": [],
    "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   },
   "dafm_eudr": {
-   "consecutive_failures": 5,
+   "consecutive_failures": 6,
    "last_error": "HTTP 403",
-   "last_error_date": "2026-12-20",
+   "last_error_date": "2026-12-21",
    "name": "DAFM EU Deforestation Regulation page",
    "notes": [],
    "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/publications/eu-deforestation-regulation/"
   },
   "eisb_si": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "Irish Statute Book (statutory instruments)",
    "notes": [],
    "url": "https://www.irishstatutebook.ie/"
   },
   "eurlex_oj_c": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "EUR-Lex: Official Journal C series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=221"
   },
   "eurlex_oj_l": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "EUR-Lex: Official Journal L series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222"
   },
   "eurlex_proposals": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "EUR-Lex: Commission proposals",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161"
   },
   "govuk_ni": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "GOV.UK EUDR guidance (NI)",
    "notes": [],
    "url": "https://www.gov.uk/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland"
   },
   "oireachtas_bills": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "Oireachtas Bills",
    "notes": [
-    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (20 Dec 2026)."
+    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (21 Dec 2026)."
    ],
    "url": "https://www.oireachtas.ie/en/bills/"
   },
   "revenue_ecustoms": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-20",
+   "last_ok": "2026-12-21",
    "name": "Revenue eCustoms notifications",
    "notes": [],
    "url": "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/index.aspx"
   }
  },
  "initialised": true,
- "pending": [
-  {
-   "cn_codes": [],
-   "collected": "2026-12-16",
-   "commodities": [],
-   "date": "2026-11-30",
-   "group": "ie_authorities",
-   "id": "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-30-2026.pdf",
-   "kind": "Revenue notification",
-   "source": "revenue_ecustoms",
-   "source_name": "Revenue eCustoms notifications",
-   "summary": "Who should read: All importers, exporters and all involved in lodging electronic customs declarations. The regulation will apply from 30th December 2026 and requires importers to prove that products to be sold in the EU like soya, cattle, oil palm, cocoa, coffee, rubber, wood and products derived from the listed commodities (such as beef, furniture, paper or chocolate) are deforestation-free and legally produced. …",
-   "summary_by_ai": false,
-   "text": "Who should read: All importers, exporters and all involved in lodging electronic customs declarations.\nRegulation (EU) 2023/1115 of the European Parliament and of the Council of 31st May 2023 on \nthe making available on the Union market and the export from the Union of certain commodities and products associated with deforestation and forest degradation and repealing Regulation (EU) No 995/2010. \nThe regulation will apply from 30th December 2026 and requires importers to prove that products to be sold in the EU like soya, cattle, oil palm, cocoa, coffee, rubber, wood and products \nderived from the listed commodities (such as beef, furniture, paper or chocolate) are deforestation-free and legally produced. The commodities impacted are listed in Annex I of the Regulation. \nFrom 30th December 2026 a Due Diligence Statement (DDS) or a Simplified Declaration (SD), \ndepending on your business size, will be mandatory for all products covered by the Regulation \nand must be declared in the customs declaration. If no DDS or SD is declared, the customs declaration will be rejected in AIS/AES. For operators importing or exporting, they must submit a \nDue Diligence Statement or Simplified Declaration to the EU Commission System for Deforestation where they will receive a reference number.  The DDS or SD reference number and the \nrelevant Taric Document Codes must be entered into data element 2/03 of AIS V1 customs \nimport declaration or data element 12/03 of the AIS V2 customs import declaration and AES \ncustoms export declaration. The Regulation also provides for exemptions from the DDS & SD \nrequirement and in such cases a relevant code can be entered in the declaration.  \nThe Department of Agriculture, Food and the Marine (DAFM) are the competent authority for \nthis Regulation. Once the provisions of the Regulation come into force, Revenue, in conjunction \nwith DAFM, will apply import/export controls to ensure that goods in scope are being declared \ncorrectly. \nThese controls will verify the DDS and target the correct use of the Taric Document Codes at \nboth import and export. \nFor declarants who pre lodge their customs declarations please note these measures will apply \nto pre lodged declarations which are scheduled for release from the 30th December 2026 onwards. \nDeclarants should make themselves aware of the following codes and enter the relevant code \nfor their consignment in data elements 2.03 of the AIS V1 import declaration and data elements \n12.03 and 12.04 of the AIS V2 import declaration and the AES export declaration: \nC716  \nDue diligence statement in accordance with Article 3 of \n(Regulation (EU) 2023/1115 on deforestation and forest \ndegradation)  \nImport/Export \nC717 Declaration identifier of the simplified declaration submitted for imports/exports by micro or small primary operators, or made available for them by Member States in the \nInformation System, in accordance with Article 4a of Regulation (EU) 2023/1115   \nImport/Export \nC718 Exemption from the provisions of Regulation (EU) \n2023/1115 in case of export or re-import of a product \nwhich was placed on the EU market during the transitional \nperiod from 30.6.2023 until the entry into application, pursuant to Article 1(2) \nImport/Export \nC720  Reference number of conventional due diligence statement, due diligence statement or declaration identifier associated with the relevant product, as referred to in Article \n5(3)(a) of Regulation (EU) 2023/1115, provided by the upstream operator to a non-micro, small and medium-sized \ndownstream operator, registered in the Information System \nImport Only \nC725 Reference number of conventional due diligence statement, due diligence statement or declaration identifier associated with the relevant product, as referred to in Article \n5(3)(a) of Regulation (EU) 2023/1115, provided by the upstream operator to a micro, small and medium-sized \ndownstream operator, not registered in the Information \nSystem \nImport Only \nY129 Goods other ",
-   "title": "eCustoms Notification 30 2026: Regulation (EU) 2023/1115 European Union Deforestation Regulation",
-   "url": "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-30-2026.pdf"
-  },
-  {
-   "cn_codes": [],
-   "collected": "2026-12-16",
-   "commodities": [],
-   "date": "2026-11-11",
-   "group": "ni_uk",
-   "id": "govuk:/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland|2026-11-11T16:29:10Z",
-   "kind": "Guidance update",
-   "source": "govuk_ni",
-   "source_name": "GOV.UK EUDR guidance (NI)",
-   "summary": "Added the date from which micro and small undertakings must meet the rules, and when the European Timber Regulation applies. Added detail on information you may need to provide to a competent authority if requested. In the guidance for operators on submitting a due diligence statement (DDS), clarified that you must include the DDS reference number in relevant customs declarations. Updated the guidance on moving products from Great Britain to Northern Ireland. Explained where to include the DDS reference number when not using a movement scheme and clarified that you can use the Trader Support Service (TSS).",
-   "summary_by_ai": false,
-   "text": "Added the date from which micro and small undertakings must meet the rules, and when the European Timber Regulation applies. Added detail on information you may need to provide to a competent authority if requested. In the guidance for operators on submitting a due diligence statement (DDS), clarified that you must include the DDS reference number in relevant customs declarations. Updated the guidance on moving products from Great Britain to Northern Ireland. Explained where to include the DDS reference number when not using a movement scheme and clarified that you can use the Trader Support Service (TSS).",
-   "title": "Moving, exporting or placing deforestation-free products on the market in Northern Ireland: updated",
-   "url": "https://www.gov.uk/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland"
-  },
-  {
-   "cn_codes": [],
-   "collected": "2026-12-16",
-   "commodities": [],
-   "date": "2026-11-11",
-   "group": "ni_uk",
-   "id": "govuk:/government/publications/the-uks-approach-to-deforestation-regulations|2026-11-11T09:30:02Z",
-   "kind": "Guidance update",
-   "source": "govuk_ni",
-   "source_name": "GOV.UK EUDR guidance (NI)",
-   "summary": "Added a link to the consultation on proposed due diligence regulations for timber and forest risk commodities in Great Britain.",
-   "summary_by_ai": false,
-   "text": "Added a link to the consultation on proposed due diligence regulations for timber and forest risk commodities in Great Britain.",
-   "title": "The UK’s approach to deforestation regulations: updated",
-   "url": "https://www.gov.uk/government/publications/the-uks-approach-to-deforestation-regulations"
-  }
- ],
+ "last_digest": "2026-12-21",
+ "pending": [],
  "seen": {
   "eisb:2026:1": "2026-12-16",
   "eisb:2026:10": "2026-12-16",
@@ -1462,7 +1414,8 @@
   "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-30-2026.pdf": "2026-12-16",
   "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-31-2026.pdf": "2026-12-16",
   "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-32-2026.pdf": "2026-12-16",
-  "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-33-2026.pdf": "2026-12-19"
+  "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-33-2026.pdf": "2026-12-19",
+  "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-34-2026.pdf": "2026-12-21"
  },
  "sources": {
   "commission_eudr_implementation": {
@@ -1947,7 +1900,8 @@
     "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-30-2026.pdf",
     "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-31-2026.pdf",
     "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-32-2026.pdf",
-    "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-33-2026.pdf"
+    "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-33-2026.pdf",
+    "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-notification-34-2026.pdf"
    ]
   }
  }

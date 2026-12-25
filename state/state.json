@@ -2,73 +2,73 @@
  "health": {
   "commission_eudr_implementation": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "Commission EUDR implementation guidance",
    "notes": [],
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
   },
   "commission_eudr_topic": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "Commission EUDR topic page",
    "notes": [],
    "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   },
   "dafm_eudr": {
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "HTTP 403",
-   "last_error_date": "2026-12-24",
+   "last_error_date": "2026-12-25",
    "name": "DAFM EU Deforestation Regulation page",
    "notes": [],
    "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/publications/eu-deforestation-regulation/"
   },
   "eisb_si": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "Irish Statute Book (statutory instruments)",
    "notes": [],
    "url": "https://www.irishstatutebook.ie/"
   },
   "eurlex_oj_c": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "EUR-Lex: Official Journal C series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=221"
   },
   "eurlex_oj_l": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "EUR-Lex: Official Journal L series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222"
   },
   "eurlex_proposals": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "EUR-Lex: Commission proposals",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161"
   },
   "govuk_ni": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "GOV.UK EUDR guidance (NI)",
    "notes": [],
    "url": "https://www.gov.uk/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland"
   },
   "oireachtas_bills": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "Oireachtas Bills",
    "notes": [
-    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (24 Dec 2026)."
+    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (25 Dec 2026)."
    ],
    "url": "https://www.oireachtas.ie/en/bills/"
   },
   "revenue_ecustoms": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-24",
+   "last_ok": "2026-12-25",
    "name": "Revenue eCustoms notifications",
    "notes": [],
    "url": "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/index.aspx"
@@ -92,6 +92,22 @@
    "text": "Added or changed text:\n+ Looking for practical information on the implementation of the EU Deforestation Regulation (EUDR)? This webpage provides guidance and resources to help economic actors understand whether the EUDR applies to them and what they need to do.\n+ These webpages provide practical information for economic actors along supply chains who may be subject to legal obligations under the EUDR. The obligations applicable to economic actors depend on their role under the EUDR, the activities they carry out and, where relevant, their size. The resources here may also be useful for authorised representatives, suppliers, service providers and others supporting EUDR compliance.\n+ below to find the information most relevant to you or your business. For key documents and supporting materials:\n+ EUDR Publications, Resources and Tools\n+ . For more information on the Regulation, see the\n+ EU Deforestation Regulation (EUDR) webpage\n+ . Unfamiliar with a term? See the\n+ Visit the other EUDR pages:\n+ EUDR roles and responsibilities\n+ helps you identify and understand your role, with step-by-step guides and links to the resources for your role.\n+ EUDR roles and responsibilities\n+ EUDR due diligence\n+ explains what due diligence is, who must carry it out and when, with answers to frequently asked questions.\n+ EUDR due diligence\n+ explains what the Information System is, what each role needs to do in it, simple steps to get started, and training materials.\n+ an overview of country risk classifications and EUDR benchmarking, and how the EU works with other countries.\n+ Previous\n+ Next\n+ Play\n+ Pause\n+ Previous\n+ Next\n+ EUDR roles and responsibilities\n+ EUDR due diligence\n+ EUDR roles and responsibilities\n+ helps you identify and understand your role, with step-by-step guides and links to the resources for your role.\n+ EUDR roles and responsibilities\n+ EUDR due diligence\n+ explains what due diligence is, who must carry it out and when, with answers to frequently asked questions.\n+ EUDR due diligence\n+ explains what the Information System is, what each role needs to do in it, simple steps to get started, and training materials.\n+ an overview of country risk classifications and EUDR benchmarking, and how the EU works with other countries.\n+ When does EUDR apply?\n+ . See the timeline\n+ below\n+ Further information on the background and objectives of the Regulation is available on the\n+ webpage.\n+ An overview of all EUDR webpages and resources is available under\n+ EUDR roles and responsibilities\n+ EUDR roles and responsibilities\n\nRemoved text:\n- Looking for practical information on the implementation of the EU Deforestation Regulation (EUDR)? This webpage provides guidance to help economic actors understand whether the EUDR applies to them, what they need to do, and what resources are available.\n- These webpages provide practical information for economic actors along supply chains who may be subject to legal obligations under the EUDR. The obligations applicable to economic actors depend on their role under the EUDR, the activities they carry out and, where relevant, their size. The resources here may also be useful for authorised representatives, suppliers, service providers and others supporting EUDR compliance. Unfamiliar with a term? See the\n- below to find the information most relevant to you or your business. For a complete list of key documents and helpful resources:\n- . For other EUDR pages:\n- Understand roles and responsibilities\n- – helps you identify and understand your role, with step-by-step guides and links to the resources for your role.\n- Understand due diligence\n- – explains what due diligence is, who must carry it out and when, with answers to frequently asked questions.\n- – explains what the Information System is, what each role needs to do in it, simple steps to get started, and training materials.\n- – an overview of country risk classifications and EUDR benchmarking, and how the EU works with other countries.\n- – an over",
    "title": "Commission EUDR implementation guidance: page changed (69 lines added, 74 removed)",
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
+  },
+  {
+   "cn_codes": [],
+   "collected": "2026-12-25",
+   "commodities": [],
+   "date": "2026-12-25",
+   "group": "eu_guidance",
+   "id": "page:https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en|99b4da58eeca51a7",
+   "kind": "Page change",
+   "source": "commission_eudr_topic",
+   "source_name": "Commission EUDR topic page",
+   "summary": "Removed text:\n- Related Stories\n- News article\n- 15 December 2026\n- Groundbreaking EU deforestation law to apply from end of year\n- 2 min read\n- News article\n- 11 December 2026\n- Commission opens new EUDR repositories to help companies prepare for enforcement\n- 3 min read\n- News article\n- 10 December 2026\n- Warmer forests have more diverse communities of insect pests, finds Europe-wide study\n- 5 min read\n- News article\n- 10 December 2026\n- Creating corridors for birds, lizards and flying squirrels – Finnish study looks at planning urban green space to support habitat connectivity\n- 5 min read\n- News article\n- 7 December 2026\n- EU steps up global action on water ahead of UN conference in Abu Dhabi",
+   "summary_by_ai": false,
+   "text": "Removed text:\n- Related Stories\n- News article\n- 15 December 2026\n- Groundbreaking EU deforestation law to apply from end of year\n- 2 min read\n- News article\n- 11 December 2026\n- Commission opens new EUDR repositories to help companies prepare for enforcement\n- 3 min read\n- News article\n- 10 December 2026\n- Warmer forests have more diverse communities of insect pests, finds Europe-wide study\n- 5 min read\n- News article\n- 10 December 2026\n- Creating corridors for birds, lizards and flying squirrels – Finnish study looks at planning urban green space to support habitat connectivity\n- 5 min read\n- News article\n- 7 December 2026\n- EU steps up global action on water ahead of UN conference in Abu Dhabi",
+   "title": "Commission EUDR topic page: page changed (0 lines added, 37 removed)",
+   "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   }
  ],
  "seen": {
@@ -1634,6 +1650,7 @@
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/98|Report Stage|27th Seanad|Current": "2026-12-16",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/99|Committee Stage|34th Dáil|Current": "2026-12-16",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/9|Second Stage|27th Seanad|Current": "2026-12-16",
+  "page:https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en|99b4da58eeca51a7": "2026-12-25",
   "page:https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en|7a358a65a65dcaf6": "2026-12-22",
   "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-Notification-17-2026.pdf": "2026-12-16",
   "revenue:https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/2026/ecustoms-Notification-18-2026.pdf": "2026-12-16",
@@ -1868,7 +1885,7 @@
    "page_last_updated": "21 December 2026"
   },
   "commission_eudr_topic": {
-   "hash": "1140f5a82e2abbe1",
+   "hash": "99b4da58eeca51a7",
    "lines": [
     "Learn more",
     "Login to EUDR Information System",
@@ -2063,44 +2080,7 @@
     "See Communication",
     "Show 9 more items",
     "June 2023",
-    "EUDR enters into force",
-    "Related Stories",
-    "News article",
-    "15 December 2026",
-    "Groundbreaking EU deforestation law to apply from end of year",
-    "2 min read",
-    "News article",
-    "11 December 2026",
-    "Commission opens new EUDR repositories to help companies prepare for enforcement",
-    "3 min read",
-    "News article",
-    "10 December 2026",
-    "Warmer forests have more diverse communities of insect pests, finds Europe-wide study",
-    "5 min read",
-    "News article",
-    "10 December 2026",
-    "Creating corridors for birds, lizards and flying squirrels – Finnish study looks at planning urban green space to support habitat connectivity",
-    "5 min read",
-    "News article",
-    "7 December 2026",
-    "EU steps up global action on water ahead of UN conference in Abu Dhabi",
-    "4 min read",
-    "News article",
-    "28 October 2026",
-    "EU launches Friends of Credits for Nature and Biodiversity at COP17",
-    "4 min read",
-    "See all",
-    "Related Publications",
-    "General publications",
-    "21 August 2026",
-    "FAQ on EUDR Implementation",
-    "Delegated act",
-    "13 July 2026",
-    "Delegated act on the product scope of the EU Deforestation Regulation",
-    "Implementing regulation",
-    "13 July 2026",
-    "Implementing Act establishing the technical rules for the EUDR Information System",
-    "See all"
+    "EUDR enters into force"
    ]
   },
   "dafm_eudr": {},

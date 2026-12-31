@@ -2,73 +2,73 @@
  "health": {
   "commission_eudr_implementation": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "Commission EUDR implementation guidance",
    "notes": [],
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
   },
   "commission_eudr_topic": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "Commission EUDR topic page",
    "notes": [],
    "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   },
   "dafm_eudr": {
-   "consecutive_failures": 15,
+   "consecutive_failures": 16,
    "last_error": "HTTP 403",
-   "last_error_date": "2026-12-30",
+   "last_error_date": "2026-12-31",
    "name": "DAFM EU Deforestation Regulation page",
    "notes": [],
    "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/publications/eu-deforestation-regulation/"
   },
   "eisb_si": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "Irish Statute Book (statutory instruments)",
    "notes": [],
    "url": "https://www.irishstatutebook.ie/"
   },
   "eurlex_oj_c": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "EUR-Lex: Official Journal C series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=221"
   },
   "eurlex_oj_l": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "EUR-Lex: Official Journal L series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222"
   },
   "eurlex_proposals": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "EUR-Lex: Commission proposals",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161"
   },
   "govuk_ni": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "GOV.UK EUDR guidance (NI)",
    "notes": [],
    "url": "https://www.gov.uk/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland"
   },
   "oireachtas_bills": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "Oireachtas Bills",
    "notes": [
-    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (30 Dec 2026)."
+    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (31 Dec 2026)."
    ],
    "url": "https://www.oireachtas.ie/en/bills/"
   },
   "revenue_ecustoms": {
    "consecutive_failures": 0,
-   "last_ok": "2026-12-30",
+   "last_ok": "2026-12-31",
    "name": "Revenue eCustoms notifications",
    "notes": [],
    "url": "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/index.aspx"
@@ -853,6 +853,7 @@
   "eurlex:32026B06298": "2026-12-22",
   "eurlex:32026B06299": "2026-12-22",
   "eurlex:32026B06300": "2026-12-22",
+  "eurlex:32026C06694": "2026-12-31",
   "eurlex:32026C06699": "2026-12-23",
   "eurlex:32026D06639": "2026-12-18",
   "eurlex:32026D06641": "2026-12-18",
@@ -1056,6 +1057,7 @@
   "eurlex:32026R2870": "2026-12-23",
   "eurlex:42025X1902R(01)": "2026-12-18",
   "eurlex:42026D2735": "2026-12-16",
+  "eurlex:52020XC1026(01)R(02)": "2026-12-31",
   "eurlex:52025IR3280": "2026-12-23",
   "eurlex:52025IR4094": "2026-12-23",
   "eurlex:52025IR4252": "2026-12-23",
@@ -1095,6 +1097,7 @@
   "eurlex:52026M12201(01)": "2026-12-16",
   "eurlex:52026M12214(01)": "2026-12-22",
   "eurlex:52026M12390(01)": "2026-12-22",
+  "eurlex:52026M12478(01)": "2026-12-31",
   "eurlex:52026M12500(01)": "2026-12-18",
   "eurlex:52026M12518": "2026-12-23",
   "eurlex:52026M12523(01)": "2026-12-23",
@@ -1109,6 +1112,7 @@
   "eurlex:52026M12648(01)": "2026-12-17",
   "eurlex:52026M12667(01)": "2026-12-23",
   "eurlex:52026M12671": "2026-12-23",
+  "eurlex:52026M12682(01)": "2026-12-31",
   "eurlex:52026M12697(01)": "2026-12-23",
   "eurlex:52026M12726": "2026-12-17",
   "eurlex:52026M12731": "2026-12-17",
@@ -1213,6 +1217,7 @@
   "eurlex:52026PC0706": "2026-12-29",
   "eurlex:52026PC0707": "2026-12-29",
   "eurlex:52026PC0711": "2026-12-29",
+  "eurlex:52026PC0713": "2026-12-31",
   "eurlex:52026PC0730": "2026-12-16",
   "eurlex:52026PC0780": "2026-12-16",
   "eurlex:52026PC0965": "2026-12-16",
@@ -1280,6 +1285,8 @@
   "eurlex:52026XC06683": "2026-12-23",
   "eurlex:52026XC06687": "2026-12-22",
   "eurlex:52026XC06688": "2026-12-23",
+  "eurlex:52026XC06690": "2026-12-31",
+  "eurlex:52026XC06695": "2026-12-31",
   "eurlex:52026XC06697": "2026-12-23",
   "eurlex:52026XC06701": "2026-12-22",
   "eurlex:52026XC06702": "2026-12-22",
@@ -1441,10 +1448,16 @@
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606301": "2026-12-29",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606303": "2026-12-29",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606434": "2026-12-29",
+  "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606436": "2026-12-31",
+  "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606587": "2026-12-31",
+  "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606644": "2026-12-31",
+  "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606689": "2026-12-31",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606690": "2026-12-29",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606694": "2026-12-29",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202606695": "2026-12-29",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:C_202690090": "2026-12-29",
+  "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:L_202602813": "2026-12-31",
+  "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:L_202602814": "2026-12-31",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:L_202602827": "2026-12-17",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:L_202602828": "2026-12-17",
   "eurlex:https://eur-lex.europa.eu/./legal-content/AUTO/?uri=OJ:L_202602829": "2026-12-17",
@@ -1580,6 +1593,7 @@
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/123|Second Stage|34th Dáil|Current": "2026-12-17",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/124|Second Stage|34th Dáil|Current": "2026-12-18",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/125|Second Stage|27th Seanad|Current": "2026-12-19",
+  "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/126|First Stage|34th Dáil|Current": "2026-12-31",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/12|Second Stage|34th Dáil|Current": "2026-12-16",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/13|Second Stage|34th Dáil|Current": "2026-12-16",
   "oireachtas:https://data.oireachtas.ie/ie/oireachtas/bill/2026/14|First Stage|34th Dáil|Defeated": "2026-12-16",

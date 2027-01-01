@@ -3,7 +3,8 @@
 #   Items about their commodities, or that mention their codes, are kept,
 #   along with everything that applies to all commodities.
 #   Leave cn_codes out to receive everything.
-# email: optional; only used if SMTP_* environment variables are set.
+# email: don't put real addresses here, because this repository is public. Put them in the
+#   SUBSCRIBER_EMAILS secret instead, as JSON: {"furniture-bedding": "name@example.com"}
 
 subscribers:
   - name: All items
@@ -12,7 +13,6 @@ subscribers:
   - name: Furniture & bedding importer (example)
     slug: furniture-bedding
     cn_codes: ["9403 50", "9401", "4008"]
-    # email: you@example.com
 
   - name: Coffee & cocoa (example)
     slug: coffee-cocoa

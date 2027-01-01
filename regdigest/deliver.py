@@ -5,13 +5,10 @@ Email settings come from environment variables only (never from files):
 """
 from __future__ import annotations
 
-import logging
 import os
 import smtplib
 from email.message import EmailMessage
 from pathlib import Path
-
-log = logging.getLogger(__name__)
 
 
 def write_files(out_dir: Path, slug: str, markdown: str, html: str) -> tuple[Path, Path]:
@@ -34,9 +31,10 @@ def send_email(to: str, subject: str, markdown: str, html: str) -> None:
     msg["To"] = to
     msg.set_content(markdown)
     msg.add_alternative(html, subtype="html")
-    port = int(os.environ.get("SMTP_PORT", "587"))
-    with smtplib.SMTP(os.environ["SMTP_HOST"], port, timeout=60) as s:
-        s.starttls()
+    port = int(os.environ.get("SMTP_PORT") or 587)  # GitHub passes an unset secret as ""
+    ssl = port == 465
+    with (smtplib.SMTP_SSL if ssl else smtplib.SMTP)(os.environ["SMTP_HOST"], port, timeout=60) as s:
+        if not ssl:
+            s.starttls()
         s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
         s.send_message(msg)
-    log.info("Emailed digest to %s", to)

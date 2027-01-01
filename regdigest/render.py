@@ -56,8 +56,13 @@ def _health_lines(health: dict) -> tuple[list[str], list[str]]:
     problems, notes = [], []
     for key, h in sorted(health.items()):
         if h.get("consecutive_failures"):
-            problems.append(f"{h.get('name', key)}: could not be checked "
-                            f"({h.get('last_error', 'error')}). Check manually: {h.get('url', '')}")
+            manual = f" Last checked by hand on {_fmt(h['last_manual'])}." if h.get("last_manual") else ""
+            since = f"not checked since {_fmt(h['last_ok'])}" if h.get("last_ok") else "could not be checked automatically"
+            problems.append(f"{h.get('name', key)}: {since} "
+                            f"({h.get('last_error', 'error')}).{manual} Check manually: {h.get('url', '')}")
+        elif h.get("failed_days"):
+            d = len(h["failed_days"])
+            notes.append(f"{h.get('name', key)}: failed on {d} day{'s' if d != 1 else ''} this period, working again now.")
         for n in h.get("notes", []) or []:
             if not n.startswith("Baseline recorded"):
                 notes.append(f"{h.get('name', key)}: {n}")
@@ -65,8 +70,10 @@ def _health_lines(health: dict) -> tuple[list[str], list[str]]:
 
 
 def render(items: list[Item], sub: Subscriber, cfg: dict, health: dict,
-           today: date, period_start: str | None) -> tuple[str, str, str]:
-    """Returns (subject, markdown, html)."""
+           today: date, period_start: str | None, hidden: list[Item] | None = None) -> tuple[str, str, str]:
+    """Returns (subject, markdown, html). `hidden`: items filtered out for this subscriber, listed by title."""
+    hidden = hidden or []
+    code_notes = sub.code_notes(today)
     title = cfg["digest"].get("title", "Regulatory digest")
     key_dates = cfg.get("profile", {}).get("key_dates", []) or []
     any_ai = any(i.summary_by_ai for i in items)
@@ -85,6 +92,7 @@ def render(items: list[Item], sub: Subscriber, cfg: dict, health: dict,
     md = [f"# {title}", f"*{period}*", ""]
     if filt:
         md += [f"_{filt}_", ""]
+    md += [f"> Your codes: {cn}\n" for cn in code_notes]
     if key_dates:
         md.append("**Key dates**")
         for kd in key_dates:
@@ -104,6 +112,9 @@ def render(items: list[Item], sub: Subscriber, cfg: dict, health: dict,
             if it.summary:
                 md.append(it.summary.replace("\n", "  \n"))
             md.append("")
+    if hidden:
+        md.append("## Also published, for other commodities")
+        md += [f"- [{it.title}]({it.url}) ({', '.join(it.commodities)})" for it in hidden] + [""]
     md.append("## Monitoring status")
     if problems:
         md += [f"- ⚠️ {p}" for p in problems]
@@ -123,6 +134,8 @@ def render(items: list[Item], sub: Subscriber, cfg: dict, health: dict,
          f'<div style="color:#5f6b76;font-size:14px;margin-bottom:12px">{escape(period)}</div>']
     if filt:
         h.append(f'<div style="font-size:13px;color:#5f6b76;margin-bottom:12px"><em>{escape(filt)}</em></div>')
+    for cn in code_notes:
+        h.append(f'<div style="font-size:13px;background:#fff7e6;padding:8px 12px;margin-bottom:8px"><strong>Your codes:</strong> {escape(cn)}</div>')
     if key_dates:
         h.append('<div style="background:#eef5ef;border-left:4px solid #2f6b3f;padding:10px 14px;margin:12px 0 18px;font-size:14px">'
                  '<strong>Key dates</strong><ul style="margin:6px 0 0;padding-left:18px">')
@@ -144,6 +157,10 @@ def render(items: list[Item], sub: Subscriber, cfg: dict, health: dict,
             if it.summary:
                 h.append(f'<div style="font-size:14px;white-space:pre-line">{escape(it.summary)}</div>')
             h.append("</div>")
+    if hidden:
+        h.append('<h2 style="font-size:15px;margin:26px 0 6px;color:#3d4852">Also published, for other commodities</h2><ul style="font-size:13px;padding-left:18px">')
+        h += [f'<li><a href="{escape(it.url, quote=True)}" style="color:#1a5fb4">{escape(it.title)}</a> ({escape(", ".join(it.commodities))})</li>' for it in hidden]
+        h.append("</ul>")
     h.append('<h2 style="font-size:15px;margin:26px 0 6px;color:#3d4852">Monitoring status</h2><ul style="font-size:13px;color:#3d4852;padding-left:18px">')
     for p in problems:
         h.append(f'<li style="color:#9a3412">⚠️ {escape(p)}</li>')

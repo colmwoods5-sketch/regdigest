@@ -14,11 +14,13 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
 from .. import http
-from ..models import Item
+from ..models import NEEDS_CHECK, Item
 from .base import Source, clean_ws
 
 DEFAULT_URL = ("https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/"
                "ecustoms-notifications/index.aspx")
+
+MAX_TRIES = 5   # daily runs before giving up on an unreadable PDF
 
 
 class RevenueECustoms(Source):
@@ -29,6 +31,7 @@ class RevenueECustoms(Source):
         resp = http.get(index_url)
         soup = BeautifulSoup(resp.text, "html.parser")
         checked = set(st.get("checked", []))
+        retries = st.setdefault("unreadable", {})
         max_new = int(self.cfg.get("max_pdfs_per_run", 40))
         items = []
         for a in soup.find_all("a", href=True):
@@ -38,12 +41,21 @@ class RevenueECustoms(Source):
             url = urljoin(index_url, href)
             if url in checked or len(items) >= max_new:
                 continue
-            checked.add(url)
             try:
                 text = pdf_text(http.get(url).content)
-            except Exception as exc:  # one bad PDF should not stop the source
-                self.notes.append(f"Could not read {url}: {exc}")
+            except Exception:  # one bad PDF should not stop the source
+                retries[url] = retries.get(url, 0) + 1
+                if retries[url] >= MAX_TRIES:   # stop trying, but say so in the digest
+                    checked.add(url)
+                    retries.pop(url)
+                    items.append(self.make_item(
+                        id=f"revenue:{url}", title=f"{clean_ws(a.get_text()) or 'eCustoms notification'}: "
+                        "could not be read automatically", url=url, date=self.ctx.today.isoformat(),
+                        kind=NEEDS_CHECK, text="The bot could not read this PDF, so it may or may not be "
+                                               "relevant. Please open it."))
                 continue
+            checked.add(url)
+            retries.pop(url, None)
             items.append(self.make_item(
                 id=f"revenue:{url}", title=notification_title(a.get_text(), text),
                 url=url, date=issue_date(text), kind="Revenue notification",

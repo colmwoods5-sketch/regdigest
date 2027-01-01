@@ -1,13 +1,16 @@
 """Irish Statute Book: chronological list of statutory instruments for the year.
 
-New SI numbers since the last run become candidate items (titles are matched
-against the niche keywords). Very recent SIs are often PDF-only on the eISB.
+Every SI on the list is a candidate (titles are matched against the niche
+keywords) and the collector drops the ones already seen. Comparing with "the highest
+number so far" would miss SIs that are published out of order. Very recent SIs are
+often PDF-only on the eISB.
 """
 from __future__ import annotations
 
 import re
 from datetime import timedelta
 
+import requests
 from bs4 import BeautifulSoup
 
 from .. import http
@@ -22,19 +25,22 @@ class EisbStatutoryInstruments(Source):
 
     def fetch(self, st: dict) -> list[Item]:
         years = sorted({self.ctx.today.year, (self.ctx.today - timedelta(days=21)).year})
-        last = st.setdefault("last_si", {})
         items: list[Item] = []
         for y in years:
-            resp = http.get(f"{BASE}/eli/{y}/statutory.html")
+            try:
+                resp = http.get(f"{BASE}/eli/{y}/statutory.html")
+            except requests.HTTPError as exc:
+                # early in January the new year's list does not exist yet
+                missing = getattr(exc.response, "status_code", None) == 404
+                if missing and y == self.ctx.today.year and self.ctx.today.month == 1 and len(years) > 1:
+                    self.notes.append(f"The {y} list is not published yet; the {y - 1} list was checked.")
+                    continue
+                raise
             rows = parse_si_table(resp.text, y)
-            prev = int(last.get(str(y), 0))
             for no, title, url in rows:
-                if no > prev:
-                    items.append(self.make_item(
-                        id=f"eisb:{y}:{no}", title=f"S.I. No. {no} of {y}: {title}",
-                        url=url, date=None, kind="Statutory instrument", text=title))
-            if rows:
-                last[str(y)] = max(prev, max(r[0] for r in rows))
+                items.append(self.make_item(
+                    id=f"eisb:{y}:{no}", title=f"S.I. No. {no} of {y}: {title}",
+                    url=url, date=None, kind="Statutory instrument", text=title))
         return items
 
 

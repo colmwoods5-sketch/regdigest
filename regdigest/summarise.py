@@ -40,6 +40,33 @@ def enabled(cfg: dict) -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
+# Sentences that carry the actual rule.
+_DUTY = re.compile(r"\b(must|mandatory|required?|requires|shall|rejected|prohibited|may not|cannot|only be)\b", re.I)
+_WHEN = re.compile(r"\b(from|by|until|before|on)\s+(the\s+)?\d{1,2}(st|nd|rd|th)?\s+[A-Z][a-z]+(\s+\d{4})?")
+
+
+def key_sentences(text: str, limit: int) -> str:
+    """Pick the sentences that state duties and dates, in their original order."""
+    text = re.sub(r"(\d)\s+(st|nd|rd|th)\b", r"\1\2", re.sub(r"\s+", " ", text)).strip()
+    sentences = [s.strip() for s in re.split(r"(?<=[.;])\s+(?=[A-Z])", text)]
+    scored = []
+    for n, s in enumerate(sentences):
+        if s.startswith("Who should read:"):
+            score = 9
+        elif not 40 <= len(s) <= 450:
+            continue
+        else:
+            score = 3 * bool(_DUTY.search(s)) + 2 * bool(_WHEN.search(s))
+        if score:
+            scored.append((-score, n, s))
+    chosen, used = [], 0
+    for _, n, s in sorted(scored):
+        if used + len(s) + 1 <= limit:
+            chosen.append((n, s))
+            used += len(s) + 1
+    return " ".join(s for _, s in sorted(chosen))
+
+
 def fallback_summary(item: Item, limit: int = 420) -> str:
     text = item.text.strip()
     if not text:
@@ -47,6 +74,9 @@ def fallback_summary(item: Item, limit: int = 420) -> str:
     if item.kind in ("Page change", "Guidance update"):
         snippet = text
         limit = max(limit, 900)
+    elif item.kind == "Revenue notification" and len(text) > limit:
+        limit = 800
+        snippet = key_sentences(text, limit) or text
     else:
         # skip boilerplate headers and start at the first sentence-like line
         lines = [ln.strip() for ln in text.split("\n") if len(ln.strip()) > 40]

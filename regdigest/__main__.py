@@ -5,6 +5,8 @@
   python -m regdigest collect        only check sources
   python -m regdigest digest         only build/send the digest from what is pending
   python -m regdigest check          test every source once, change nothing
+  python -m regdigest import-page KEY FILE.html
+                                     compare a page you saved from your browser (for sites that block bots)
 """
 from __future__ import annotations
 
@@ -18,7 +20,7 @@ from pathlib import Path
 
 import yaml
 
-from .core import collect, digest_due, make_digest
+from .core import collect, digest_due, import_page, make_digest, send_outbox
 from .state import State
 
 
@@ -33,7 +35,8 @@ def load_yaml(path: str | None) -> dict | None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="regdigest", description="Irish regulatory-change digest bot")
-    ap.add_argument("command", choices=["run", "collect", "digest", "check"])
+    ap.add_argument("command", choices=["run", "collect", "digest", "check", "import-page"])
+    ap.add_argument("page", nargs="*", metavar="KEY FILE", help="for import-page: the source key and the saved page")
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--subscribers", default="subscribers.yaml")
     ap.add_argument("--force-digest", action="store_true", help="send the digest now, whatever the day")
@@ -66,6 +69,20 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(r["ok"] for r in report["sources"].values()) else 1
 
     state = State(cfg["digest"].get("state_file", "state/state.json"))
+    if args.command == "import-page":
+        if len(args.page) != 2:
+            ap.error("import-page needs a source key and a file, e.g. import-page dafm_eudr page.html")
+        key, file = args.page
+        try:
+            n = import_page(cfg, state, key, Path(file).read_text(encoding="utf-8", errors="replace"), today)
+        except (ValueError, OSError) as exc:
+            print(exc, file=sys.stderr)
+            return 2
+        state.save()
+        print(f"{key}: {n} change(s) added to the next digest. (The first import only records a baseline.)")
+        return 0
+    if args.page:
+        ap.error(f"unexpected: {' '.join(args.page)}")
     if args.command in ("run", "collect"):
         report = collect(cfg, state, today, only=args.only)
         state.save()
@@ -78,6 +95,12 @@ def main(argv: list[str] | None = None) -> int:
         paths = make_digest(cfg, state, subs_cfg, today, send=not args.no_email)
         state.save()
         print("Digest written:\n  " + "\n  ".join(str(p) for p in paths))
+    if args.command in ("run", "digest") and not args.no_email:
+        unsent = send_outbox(state, subs_cfg, today)
+        state.save()
+        if unsent:
+            print(f"{unsent} email(s) could not be sent; they will be retried on the next run.", file=sys.stderr)
+            return 1
     return 0
 
 

@@ -28,6 +28,8 @@ profile:
       label: "EUDR applies to large and medium operators and traders, and to micro and small operators in the timber sector"
     - date: 2027-06-30
       label: "EUDR applies to other micro and small operators"
+    - date: 2027-12-30
+      label: "EUDR applies to the products added to Annex I by Delegated Regulation (EU) 2026/2102 (e.g. soluble coffee, some soaps)"
 
 summariser:
   enabled: auto              # auto = use Claude if ANTHROPIC_API_KEY is set; false = never
@@ -65,6 +67,32 @@ sources:
     name: "Commission EUDR topic page"
     group: eu_guidance
     url: "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
+    news_sections:           # rotating box: left out of the comparison, EUDR headlines reported once
+      - {from: "Related Stories", to: "See all"}
+
+  - key: commission_eudr_roles
+    type: page_watch
+    name: "Commission EUDR roles and responsibilities"
+    group: eu_guidance
+    url: "https://green-forum.ec.europa.eu/roles-and-responsibilities_en"
+
+  - key: commission_eudr_due_diligence
+    type: page_watch
+    name: "Commission EUDR due diligence guidance"
+    group: eu_guidance
+    url: "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/understand-due-diligence_en"
+
+  - key: commission_eudr_info_system
+    type: page_watch
+    name: "Commission EUDR Information System page"
+    group: eu_guidance
+    url: "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en"
+
+  - key: commission_eudr_countries
+    type: page_watch
+    name: "Commission EUDR countries and partnerships"
+    group: eu_guidance
+    url: "https://green-forum.ec.europa.eu/countries-and-partnerships_en"
 
   # ---------- Ireland ----------
   - key: oireachtas_bills
@@ -87,7 +115,7 @@ sources:
     group: ie_authorities
     url: "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/index.aspx"
 
-  - key: dafm_eudr
+  - key: dafm_eudr            # gov.ie blocks the GitHub servers; see "Pages that block the bot" in README
     type: page_watch
     name: "DAFM EU Deforestation Regulation page"
     group: ie_authorities

@@ -12,6 +12,8 @@ GROUP_LABELS = {
 }
 GROUP_ORDER = list(GROUP_LABELS)
 
+NEEDS_CHECK = "Needs a manual check"   # item kind that skips the keyword filter
+
 
 @dataclass
 class Item:

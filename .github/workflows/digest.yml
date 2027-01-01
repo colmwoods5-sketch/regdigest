@@ -2,7 +2,7 @@ name: EUDR digest
 
 on:
   schedule:
-    - cron: "23 6 * * *"     # every day 06:23 UTC: collect; sends the digest on the configured weekday
+    - cron: "23 6 * * *"     # every day, queued at 06:23 UTC (GitHub often starts it hours later): collect; sends the digest on the configured weekday
   workflow_dispatch:
     inputs:
       force_digest:
@@ -38,13 +38,16 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          SUBSCRIBER_EMAILS: ${{ secrets.SUBSCRIBER_EMAILS }}
         run: |
           python -m regdigest run ${{ inputs.force_digest && '--force-digest' || '' }}
 
       - name: Save state and digests
+        if: always()             # an email failure must not lose the day's findings
         run: |
           git config user.name "regdigest-bot"
           git config user.email "regdigest-bot@users.noreply.github.com"
           for d in state output; do [ -d "$d" ] && git add "$d"; done
           git diff --cached --quiet || git commit -m "digest run $(date -u +%F)"
+          git pull --rebase
           git push

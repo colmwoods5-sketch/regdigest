@@ -22,7 +22,7 @@ def test_first_run_collects_relevant_items(cfg, standard_routes):
     # EUR-Lex: only the EUDR act, not the unrelated ones
     eur = [i for i in items.values() if i.source == "eurlex"]
     assert [i.title[:48] for i in eur] == ["Commission Delegated Regulation (EU) 2026/2102 o"]
-    assert "9403 50" in eur[0].cn_codes and eur[0].commodities == ["coffee", "wood"]  # fixture holds only these entries
+    assert "9403 50" in eur[0].cn_codes and eur[0].commodities == []  # it changes the whole product list, so it goes to everyone
     # Revenue notification found via the PDF text, with a clean summary
     rev = [i for i in items.values() if i.source == "rev"][0]
     assert rev.date == "2026-11-30"

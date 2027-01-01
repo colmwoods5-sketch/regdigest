@@ -24,6 +24,7 @@ class State:
         self.data.setdefault("pending", [])
         self.data.setdefault("sources", {})
         self.data.setdefault("health", {})
+        self.data.setdefault("outbox", [])   # digests written but not yet emailed
 
     # -- first run ---------------------------------------------------------
     @property
@@ -58,6 +59,9 @@ class State:
     def source(self, key: str) -> dict:
         return self.data["sources"].setdefault(key, {})
 
+    def restore_source(self, key: str, saved: dict) -> None:
+        self.data["sources"][key] = saved
+
     def record_ok(self, key: str, name: str, url: str, today: date, notes: list[str]) -> None:
         h = self.data["health"].setdefault(key, {})
         h.update({"name": name, "url": url, "last_ok": today.isoformat(),
@@ -70,6 +74,10 @@ class State:
                   "last_error_date": today.isoformat()})
         h["consecutive_failures"] = h.get("consecutive_failures", 0) + 1
         h.setdefault("notes", [])
+        h["failed_days"] = sorted(set(h.get("failed_days", [])) | {today.isoformat()})
+
+    def record_manual(self, key: str, today: date) -> None:
+        self.data["health"].setdefault(key, {})["last_manual"] = today.isoformat()
 
     def health(self) -> dict:
         return self.data["health"]
@@ -81,6 +89,8 @@ class State:
 
     def set_last_digest(self, today: date) -> None:
         self.data["last_digest"] = today.isoformat()
+        for h in self.data["health"].values():
+            h.pop("failed_days", None)
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)

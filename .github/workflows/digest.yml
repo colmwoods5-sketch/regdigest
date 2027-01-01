@@ -9,6 +9,10 @@ on:
         description: "Send the digest now"
         type: boolean
         default: false
+      test_email:
+        description: "Only email me a test digest (last 45 days)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write            # to commit state/ and output/ back to the repo
@@ -40,10 +44,19 @@ jobs:
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
           SUBSCRIBER_EMAILS: ${{ secrets.SUBSCRIBER_EMAILS }}
         run: |
+          if [ "${{ inputs.test_email }}" = "true" ]; then python -m regdigest test-email; exit; fi
           python -m regdigest run ${{ inputs.force_digest && '--force-digest' || '' }}
 
+      - name: Keep the test digest
+        if: inputs.test_email
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-digest
+          path: test-output/*.html
+          retention-days: 7
+
       - name: Save state and digests
-        if: always()             # an email failure must not lose the day's findings
+        if: always() && !inputs.test_email             # an email failure must not lose the day's findings
         run: |
           git config user.name "regdigest-bot"
           git config user.email "regdigest-bot@users.noreply.github.com"

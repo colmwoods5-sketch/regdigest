@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import logging
+import os
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -132,6 +133,24 @@ def send_outbox(state: State, subscribers_cfg: dict | None, today: date) -> int:
                 log.error("Gave up on the %s digest for '%s'", job["written"], job["slug"])
     state.data["outbox"] = left
     return len(left)
+
+
+def test_email(cfg: dict, today: date, out_dir: str | Path) -> tuple[Path, bool]:
+    """Build a digest of everything in the lookback window and email it to the sending address only.
+
+    Works on a throwaway state, so it never touches the real digest, its queue or the subscribers.
+    Returns the HTML file and whether an email was sent.
+    """
+    state = State(Path(out_dir) / "unused.json")
+    collect(cfg, state, today)
+    sub = load_subscribers(None)[0]
+    subject, md, html = render(state.pending_items(), sub, cfg, state.health(), today,
+                               (today - timedelta(days=int(cfg["digest"].get("first_run_lookback_days", 45)))).isoformat())
+    _, html_path = deliver.write_files(Path(out_dir), "test", md, html)
+    if not deliver.smtp_configured():
+        return html_path, False
+    deliver.send_email(os.environ["SMTP_USER"], f"[Test] {subject}", md, html)
+    return html_path, True
 
 
 def import_page(cfg: dict, state: State, key: str, html: str, today: date) -> int:

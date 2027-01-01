@@ -5,6 +5,7 @@
   python -m regdigest collect        only check sources
   python -m regdigest digest         only build/send the digest from what is pending
   python -m regdigest check          test every source once, change nothing
+  python -m regdigest test-email     email yourself a digest of the last 45 days, change nothing
   python -m regdigest import-page KEY FILE.html
                                      compare a page you saved from your browser (for sites that block bots)
 """
@@ -20,7 +21,7 @@ from pathlib import Path
 
 import yaml
 
-from .core import collect, digest_due, import_page, make_digest, send_outbox
+from .core import collect, digest_due, import_page, make_digest, send_outbox, test_email
 from .state import State
 
 
@@ -35,7 +36,7 @@ def load_yaml(path: str | None) -> dict | None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="regdigest", description="Irish regulatory-change digest bot")
-    ap.add_argument("command", choices=["run", "collect", "digest", "check", "import-page"])
+    ap.add_argument("command", choices=["run", "collect", "digest", "check", "import-page", "test-email"])
     ap.add_argument("page", nargs="*", metavar="KEY FILE", help="for import-page: the source key and the saved page")
     ap.add_argument("--config", default="config.yaml")
     ap.add_argument("--subscribers", default="subscribers.yaml")
@@ -67,6 +68,17 @@ def main(argv: list[str] | None = None) -> int:
             detail = f"{r.get('candidates', 0)} checked, {r.get('new', 0)} new & relevant" if r["ok"] else r["error"]
             print(f"[{status}] {key}: {detail}")
         return 0 if all(r["ok"] for r in report["sources"].values()) else 1
+
+    if args.command == "test-email":
+        try:
+            path, sent = test_email(cfg, today, "test-output")
+        except Exception as exc:  # mail errors can contain the address, so print only the type
+            print(f"The test email could not be sent ({type(exc).__name__}). Check SMTP_USER and SMTP_PASSWORD.", file=sys.stderr)
+            return 1
+        print(f"Digest written: {path}")
+        print("Test email sent to the SMTP_USER address." if sent
+              else "No email sent: SMTP_USER and SMTP_PASSWORD are not set.")
+        return 0
 
     state = State(cfg["digest"].get("state_file", "state/state.json"))
     if args.command == "import-page":

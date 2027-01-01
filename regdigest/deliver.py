@@ -1,7 +1,7 @@
 """Write digests to disk and (optionally) email them via SMTP.
 
 Email settings come from environment variables only (never from files):
-  SMTP_HOST, SMTP_PORT (default 587), SMTP_USER, SMTP_PASSWORD, SMTP_FROM
+  SMTP_USER, SMTP_PASSWORD, SMTP_HOST (not needed for a Gmail address), SMTP_PORT (default 587), SMTP_FROM
 """
 from __future__ import annotations
 
@@ -20,8 +20,15 @@ def write_files(out_dir: Path, slug: str, markdown: str, html: str) -> tuple[Pat
     return md_path, html_path
 
 
+def smtp_host() -> str:
+    host = os.environ.get("SMTP_HOST") or ""
+    if not host and (os.environ.get("SMTP_USER") or "").lower().endswith(("@gmail.com", "@googlemail.com")):
+        host = "smtp.gmail.com"
+    return host
+
+
 def smtp_configured() -> bool:
-    return all(os.environ.get(k) for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"))
+    return bool(smtp_host() and os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASSWORD"))
 
 
 def send_email(to: str, subject: str, markdown: str, html: str) -> None:
@@ -33,7 +40,7 @@ def send_email(to: str, subject: str, markdown: str, html: str) -> None:
     msg.add_alternative(html, subtype="html")
     port = int(os.environ.get("SMTP_PORT") or 587)  # GitHub passes an unset secret as ""
     ssl = port == 465
-    with (smtplib.SMTP_SSL if ssl else smtplib.SMTP)(os.environ["SMTP_HOST"], port, timeout=60) as s:
+    with (smtplib.SMTP_SSL if ssl else smtplib.SMTP)(smtp_host(), port, timeout=60) as s:
         if not ssl:
             s.starttls()
         s.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])

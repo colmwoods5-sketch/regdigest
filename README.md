@@ -63,7 +63,10 @@ second run on.
 3. The workflow in `.github/workflows/digest.yml` is queued daily for 06:23 UTC, though GitHub
    often starts it several hours later. It commits `state/`
    and `output/` back to the repo, so the history of every digest is kept there.
-4. To send one immediately: *Actions → EUDR digest → Run workflow → tick "Send the digest now"*.
+4. To test email: add `SMTP_USER` (your Gmail address) and `SMTP_PASSWORD` (an app password), then
+   *Actions → EUDR digest → Run workflow → tick "Only email me a test digest"*. It goes to `SMTP_USER`
+   only and leaves the real digest untouched.
+5. To send the real one immediately: *Actions → EUDR digest → Run workflow → tick "Send the digest now"*.
 
 ## Subscribers and CN-code filtering
 
@@ -120,6 +123,7 @@ py -m regdigest check                 test all sources, change nothing
 py -m regdigest collect               check sources, store new items
 py -m regdigest digest                build and send the digest from stored items
 py -m regdigest run [--force-digest]  collect, then digest if due
+py -m regdigest test-email            email yourself a digest of the last 45 days
 py -m regdigest import-page KEY FILE  compare a page saved from your browser
   options: --config FILE  --subscribers FILE  --no-email  --only KEY [KEY...]  -v
 ```

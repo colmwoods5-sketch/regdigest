@@ -258,3 +258,20 @@ def test_extract_contains_the_rule():
     out = fallback_summary(Item(id="r", source="r", source_name="R", group="g", title="t", url="",
                                 kind="Revenue notification", text=body_text(pdf_text(pdf))))
     assert "will be rejected" in out and "mandatory" in out and len(out) <= 820
+
+
+# ---------------- test email ----------------
+def test_test_email_goes_only_to_the_sender_and_changes_nothing(cfg, standard_routes, tmp_path, monkeypatch):
+    from regdigest.core import test_email as send_test
+    monkeypatch.delenv("SMTP_HOST", raising=False)
+    monkeypatch.setenv("SMTP_USER", "me@gmail.com")
+    monkeypatch.setenv("SMTP_PASSWORD", "p")
+    monkeypatch.setenv("SUBSCRIBER_EMAILS", '{"all": "customer@x.ie"}')
+    sent = []
+    monkeypatch.setattr(deliver, "send_email", lambda to, subject, md, html: sent.append((to, subject, html)))
+    path, ok = send_test(cfg, date(2026, 12, 14), tmp_path / "t")
+    assert ok and [s[0] for s in sent] == ["me@gmail.com"] and sent[0][1].startswith("[Test] ")
+    assert "eCustoms Notification" in sent[0][2] and path.exists()
+    assert not State(cfg["digest"]["state_file"]).initialised and not (tmp_path / "out").exists()
+    monkeypatch.delenv("SMTP_PASSWORD")
+    assert send_test(cfg, date(2026, 12, 14), tmp_path / "t")[1] is False and len(sent) == 1

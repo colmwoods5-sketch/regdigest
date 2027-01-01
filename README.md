@@ -1,6 +1,6 @@
 # Irish EUDR Digest bot
 
-A bot that watches Irish, EU and Northern Ireland sources for changes relevant to the
+This application is a bot that watches Irish, EU and Northern Ireland sources for changes relevant to the
 **EU Deforestation Regulation (EUDR)** and sends a weekly digest. Each subscriber can get
 a version filtered by the customs (CN) codes of the products they deal in.
 

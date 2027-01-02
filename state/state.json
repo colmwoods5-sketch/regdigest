@@ -2,61 +2,54 @@
  "health": {
   "commission_eudr_countries": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Commission EUDR countries and partnerships",
-   "notes": [
-    "Baseline recorded; changes will be reported from the next run."
-   ],
+   "notes": [],
    "url": "https://green-forum.ec.europa.eu/countries-and-partnerships_en"
   },
   "commission_eudr_due_diligence": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Commission EUDR due diligence guidance",
-   "notes": [
-    "Baseline recorded; changes will be reported from the next run."
-   ],
+   "notes": [],
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/understand-due-diligence_en"
   },
   "commission_eudr_implementation": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Commission EUDR implementation guidance",
    "notes": [],
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation_en"
   },
   "commission_eudr_info_system": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Commission EUDR Information System page",
-   "notes": [
-    "Baseline recorded; changes will be reported from the next run."
-   ],
+   "notes": [],
    "url": "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/information-system-deforestation-regulation_en"
   },
   "commission_eudr_roles": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Commission EUDR roles and responsibilities",
-   "notes": [
-    "Baseline recorded; changes will be reported from the next run."
-   ],
+   "notes": [],
    "url": "https://green-forum.ec.europa.eu/roles-and-responsibilities_en"
   },
   "commission_eudr_topic": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Commission EUDR topic page",
    "notes": [],
    "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"
   },
   "dafm_eudr": {
-   "consecutive_failures": 18,
+   "consecutive_failures": 19,
    "failed_days": [
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
    ],
    "last_error": "HTTP 403",
-   "last_error_date": "2027-01-01",
+   "last_error_date": "2027-01-02",
    "name": "DAFM EU Deforestation Regulation page",
    "notes": [],
    "url": "https://www.gov.ie/en/department-of-agriculture-food-and-the-marine/publications/eu-deforestation-regulation/"
@@ -64,7 +57,7 @@
   "eisb_si": {
    "consecutive_failures": 0,
    "last_error_date": "2027-01-01",
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Irish Statute Book (statutory instruments)",
    "notes": [
     "The 2027 list is not published yet; the 2026 list was checked."
@@ -73,44 +66,44 @@
   },
   "eurlex_oj_c": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "EUR-Lex: Official Journal C series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=221"
   },
   "eurlex_oj_l": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "EUR-Lex: Official Journal L series",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=222"
   },
   "eurlex_proposals": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "EUR-Lex: Commission proposals",
    "notes": [],
    "url": "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=161"
   },
   "govuk_ni": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "GOV.UK EUDR guidance (NI)",
    "notes": [],
    "url": "https://www.gov.uk/guidance/moving-exporting-or-placing-deforestation-free-products-on-the-market-in-northern-ireland"
   },
   "oireachtas_bills": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Oireachtas Bills",
    "notes": [
-    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (01 Jan 2027)."
+    "Still awaited: no Bill matching “Deforestation” has been initiated in the Oireachtas (02 Jan 2027)."
    ],
    "url": "https://www.oireachtas.ie/en/bills/"
   },
   "revenue_ecustoms": {
    "consecutive_failures": 0,
-   "last_ok": "2027-01-01",
+   "last_ok": "2027-01-02",
    "name": "Revenue eCustoms notifications",
    "notes": [],
    "url": "https://www.revenue.ie/en/customs/businesses/electronic-systems/ais/ecustoms-notifications/index.aspx"
